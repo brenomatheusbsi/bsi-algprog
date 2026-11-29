@@ -43,13 +43,31 @@ void limpadorDeEspaco(char string[]){
     }
 }
 
-//Checa se a entrad
-void validadorDeEntradaVazia(char string[]){
-    if(strlen(buscador)==0){
-        printf("Sem resultados para '%s' \n Tente novamente \n" ,buscador);
-        menu();
+//HUMBERTO CHECA ISSO AQUI FAZENDO O FAVOR Q ESSE RETORNO N TA FAZENDO SENTIDO N 
+
+//Checa se a entrada do usuario ta vazia
+//1b
+/*void validadorDeEntradaVazia(char string[]){
+    if(strlen(string)==0){
+        printf("Sem resultados para '%s' \n Tente novamente \n" ,string);
+        break;
     }
 }
+
+//checa se o usuario so digitou espaco
+//1b
+    
+    void verificadorDeEspaco(char string[]){
+        for(int i = 0; i < strlen(buscador); i++){
+        if(isspace(string[i])) == 0){
+            printf("Sem resultados para '%s' \n Tente novamente \n" ,string);
+            break;   
+        }
+    }
+ }
+*/
+
+
 
 void entradaTexto50(char entrada[51]) { // valida a entrada de texto com no maximo 50 caracteres
     char temporario[500];
@@ -193,13 +211,6 @@ void cadastrarEquipe(struct Equipe equipes[], int qtd_equipes) {
 }
 
 
-void validadorDeEntradaVazia(char string[]){
-    if(strlen(buscador)==0){
-        printf("Sem resultados para '%s' \n Tente novamente \n" ,buscador);
-        menu();
-    }
-}
-
 void buscaInstituição(struct equipe equipes[], quantidade_equipes){
     char buscador[51];
     int equipesEncontradas = 0;
@@ -210,14 +221,7 @@ void buscaInstituição(struct equipe equipes[], quantidade_equipes){
     limpadorDeEspaco(buscador);
      //validador de espaço entrada vazia       
     validadorDeEntradaVazia(buscador);
-    
-    for(int i = 0; i < strlen(buscador); i++){
-        if(isspace(buscador) == 0){
-            printf("Sem resultados para '%s' \n Tente novamente \n" ,buscador);
-            menu();   
-        }
-    }
-
+    verificadorDeEspaco(buscador);
 
     //Lógica dessa parte:
     // O for vai percorrer a parte de instituições dos structs e armazenar quando o buscador for igual 
