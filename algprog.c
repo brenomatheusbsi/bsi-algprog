@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <string.h>
+#include <ctype.h>
 
 struct Questao {
     int submissoes; // qtd de subm da questao
@@ -30,6 +31,25 @@ struct Submissao { // estrutura para armazenar informações de uma submissão
     int tempo_submissao; // qto tempo por submissao
     char avaliacao[4]; // avaliação da submissão
 };
+
+//Por conta do fgets armazenar o enter, preciso mudar isso para o isspace funcionar na função abaixo
+//1b
+void limpadorDeEspaco(char string[]){
+    for(int i = 0; string[i] != '\0'; i++){
+        if(string[i] =='\n'){
+            string[i]='\0';
+            break;
+        }
+    }
+}
+
+//Checa se a entrad
+void validadorDeEntradaVazia(char string[]){
+    if(strlen(buscador)==0){
+        printf("Sem resultados para '%s' \n Tente novamente \n" ,buscador);
+        menu();
+    }
+}
 
 void entradaTexto50(char entrada[51]) { // valida a entrada de texto com no maximo 50 caracteres
     char temporario[500];
@@ -173,6 +193,13 @@ void cadastrarEquipe(struct Equipe equipes[], int qtd_equipes) {
 }
 
 
+void validadorDeEntradaVazia(char string[]){
+    if(strlen(buscador)==0){
+        printf("Sem resultados para '%s' \n Tente novamente \n" ,buscador);
+        menu();
+    }
+}
+
 void buscaInstituição(struct equipe equipes[], quantidade_equipes){
     char buscador[51];
     int equipesEncontradas = 0;
@@ -180,9 +207,17 @@ void buscaInstituição(struct equipe equipes[], quantidade_equipes){
     // pede e armazena o nome da instituição ao usuario
     printf("Digite o nome da instituição a ser buscada: ");
     fgets(buscador,51,stdin);
+    limpadorDeEspaco(buscador);
+     //validador de espaço entrada vazia       
+    validadorDeEntradaVazia(buscador);
+    
+    for(int i = 0; i < strlen(buscador); i++){
+        if(isspace(buscador) == 0){
+            printf("Sem resultados para '%s' \n Tente novamente \n" ,buscador);
+            menu();   
+        }
+    }
 
-    // Aqui vai estar o sistema de indices que vai ser usado no booble sort 
-    //e coloca o validador aqui dentro que fica mais facil bb, ent capricha no codiguin do free fire
 
     //Lógica dessa parte:
     // O for vai percorrer a parte de instituições dos structs e armazenar quando o buscador for igual 
@@ -206,20 +241,7 @@ void buscaInstituição(struct equipe equipes[], quantidade_equipes){
         }
     }
 
-
-
-
-
-
-
-
 }
-
-
-
-
-
-
 
 
 
