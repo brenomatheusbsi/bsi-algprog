@@ -2,15 +2,15 @@
 #include <string.h>
 
 struct Questao {
-    int submissoes;
-    bool resolvida;
-    int tempo;
+    int submissoes; // qtd de subm da questao
+    bool resolvida; // V ou F
+    int tempo; // até resolver
 };
 
-struct Equipe { // Estrutura para armazenar informações de uma equipe
-    char nome_equipe[51]; // Nome da equipe
-    char nome_instituicao[51]; // Nome da instituição
-    char nome_integrante[3][101]; // Nomes dos integrantes da equipe
+struct Equipe { // estrutura informações de uma equipe
+    char nome_equipe[51]; 
+    char nome_instituicao[51]; 
+    char nome_integrante[3][101]; 
 
     struct Questao questoes[14];
     int resolvidas_total;
@@ -18,37 +18,42 @@ struct Equipe { // Estrutura para armazenar informações de uma equipe
     
 };
 
-struct Competicao { // Estrutura para armazenar informações de uma competição
-    struct Equipe equipes[5000]; // Vetor de equipes participantes
-    int quantidade_equipes; // Quantidade de equipes participantes
+struct Competicao { // estrutura p armazenar info de uma competição
+    struct Equipe equipes[5000]; // vetor de equipes participantes buscando dentro da struct Equipe********
+    int quantidade_equipes; // qtd de equipes participantes
 };
 
-struct Submissao { // Estrutura para armazenar informações de uma submissão
-    char nome_equipe[51]; // Nome da equipe
-    char questao; // Questão submetida
-    int tempo_submissao; // Tempo de submissão
-    char avaliacao[4]; // Avaliação da submissão
+struct Submissao { // estrutura para armazenar informações de uma submissão
+    char nome_equipe[51]; // nome da equipe
+    char questao; // letra da questao em si
+    int tempo_submissao; // qto tempo por submissao
+    char avaliacao[4]; // avaliação da submissão
 };
 
 void entradaTexto50(char entrada[51]) {
     char temporario[500];
-    int tam; // Tamanho do texto inserido
+    int tam; // tamanho do texto inserido
     
     do {
+        // entrada temporaria que assume que o usuario acertou de primeira
         fgets(temporario, 500, stdin);
         int tam = strlen(temporario);
 
+        // remove o enter do fim da linha e troca por \0
         if (tam > 0 && temporario[tam - 1] == '\n') {
             temporario[tam - 1] = '\0';
             tam = tam - 1;
         }
-
+        
+        // verifica se o tamanho esta nos parametros corretos
         if (tam == 0 || tam > 50) {
             printf("Invalido! Preencha entra 1 em 50: \n");
+        } else {
+            printf("Sucesso! \n");
         }
-    } while( tam < 0 && tam > 51 );
+    } while( tam < 0 && tam > 51 ); // repete toda a funcao enquanto a entrada estiver errada
 
-    strcpy(entrada, temporario);
+    strcpy(entrada, temporario); // copia a entrada correta no final para a 
 }
 
 void entradaIntegrante(char entrada[101]){
@@ -59,13 +64,18 @@ void entradaIntegrante(char entrada[101]){
     do {
         validador = 1;
         fgets(temporario, 500, stdin);
-        tam = 
+        tam = strlen(temporario);
+
+        if (tam > 0 && temporario[tam - 1] == '\n') {
+            temporario[tam - 1] == '\0';
+            tam = tam - 1;
+        }
 
         if (tam < 5 || tam > 100) {
             validador = 0;
         }
 
-    } while();
+    } while( validador == 0);
 }
 
 void menu() {
