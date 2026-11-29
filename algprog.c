@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <string.h>
 
 struct Equipe { // Estrutura para armazenar informações de uma equipe
     char nome_equipe[51]; // Nome da equipe
@@ -18,6 +19,49 @@ struct submissao { // Estrutura para armazenar informações de uma submissão
     char avaliacao[4]; // Avaliação da submissão
 };
 
+void menu() {
+    int opcao;
+
+    printf("1 - Cadastrar Equipe\n");
+    printf("2 -\n");
+    printf("3 -\n");
+    printf("4 -\n");
+    printf("Escolha: \n");
+    scanf("%d", &opcao);
+
+    switch(opcao) {
+        case 1:
+        case 2:
+        case 3:
+    }
+}
+
 int main() {
 
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
