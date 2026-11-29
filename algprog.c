@@ -165,10 +165,10 @@ void cadastrarEquipe(struct Equipe equipes[], int qtd_equipes) {
 
     if (opcao == 1) {
         printf("Dados da equipe atualizados com sucesso!\n");
-        return 0; // Retorna 0 para avisar que NAO aumentou a quantidade total de equipes
+        return 0; // retorna 0 para avisar que nao aumentou a quantidade total de equipes e avisa la no menu pra nao somar
     } else {
         printf("Equipe cadastrada com sucesso!\n");
-        return 1; // Retorna 1 para avisar que uma NOVA equipe foi adicionada
+        return 1; // retorna 1 para avisar que uma nova equipe foi adicionada e soma na qtd total la no menu
     } 
 }
 
@@ -278,13 +278,18 @@ void menu() { // menu principal do programa
 
     switch(opcao) {
         case 1:
-            if (qtd_equipes >= 5000){
-                printf("Limite de equipes cadastradas atingido.\n")
+            if (comp->qtd_equipes >= 5000) {
+                printf("Erro: limite de 5000 equipes atingido!\n");
             } else {
-                cadastrarEquipe(comp->equipes, comp->qtd_equipes);
-                comp->qtd_equipes++;
+                
+                if (cadastrarEquipe(comp->equipes, comp->qtd_equipes) == 1) {
+                    comp->qtd_equipes++; // se for igual a 1, uma nova equipe foi adicionada, se nao, continua a mesma qtd
+                }
+                // Se devolveu 0 (atualizou existente), ele pula o if e nao soma nada
             }
+            break;
         case 2:
+
         case 3:
     }
 }
