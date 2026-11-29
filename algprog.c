@@ -5,6 +5,8 @@ struct Questao {
     int submissoes; // qtd de subm da questao
     bool resolvida; // V ou F
     int tempo; // até resolver
+
+    // ta faltando um aqui = Veredito final ou indicador visual da questão no placar ('A', 'X', '-')
 };
 
 struct Equipe { // estrutura informações de uma equipe
@@ -12,7 +14,7 @@ struct Equipe { // estrutura informações de uma equipe
     char nome_instituicao[51]; 
     char nome_integrante[3][101]; 
 
-    struct Questao questoes[14];
+    struct Questao questoes[14]; //vetor das 14 questoes
     int resolvidas_total;
     int tempo_total;
     
@@ -30,14 +32,14 @@ struct Submissao { // estrutura para armazenar informações de uma submissão
     char avaliacao[4]; // avaliação da submissão
 };
 
-void entradaTexto50(char entrada[51]) {
+void entradaTexto50(char entrada[51]) { // valida a entrada de texto com no maximo 50 caracteres
     char temporario[500];
     int tam; // tamanho do texto inserido
     
     do {
         // entrada temporaria que assume que o usuario acertou de primeira
         fgets(temporario, 500, stdin);
-        int tam = strlen(temporario);
+        tam = strlen(temporario);
 
         // remove o enter do fim da linha e troca por \0
         if (tam > 0 && temporario[tam - 1] == '\n') {
@@ -51,9 +53,9 @@ void entradaTexto50(char entrada[51]) {
         } else {
             printf("Sucesso! \n");
         }
-    } while( tam < 0 && tam > 51 ); // repete toda a funcao enquanto a entrada estiver errada
+    } while( tam == 0 || tam > 50 ); // repete toda a funcao enquanto a entrada estiver errada
 
-    strcpy(entrada, temporario); // copia a entrada correta no final para a 
+    strcpy(entrada, temporario); // copia a entrada correta no final para a variavel da struct
 }
 
 void entradaIntegrante(char entrada[101]){
@@ -62,23 +64,47 @@ void entradaIntegrante(char entrada[101]){
     int validador;
 
     do {
-        validador = 1;
+        // entrada temporaria que assume que o usuario acertou de primeira
+        validador = 1; // serve como um interruptor que desliga se falhar em qualquer uma das validacoes
+        int tem_letra = 0; // ainda nao tem letra
+        int tem_espaco = 0; // ainda nao tem espaco
+        
         fgets(temporario, 500, stdin);
         tam = strlen(temporario);
 
+        // remove o enter do fim da linha e troca por \0
         if (tam > 0 && temporario[tam - 1] == '\n') {
             temporario[tam - 1] == '\0';
             tam = tam - 1;
         }
 
+        // verifica se o tamanho esta nos parametros corretos
         if (tam < 5 || tam > 100) {
             validador = 0;
+        }
+
+        for (int i = 0; i < tam; i++){
+            caracter = temporario[i];
+
+            //seguindo a ordem alfabetica da tabela ASCII
+            if ((caracter >= 'A' && caracter <= 'Z') || (caracter >= 'a' && caracter <= 'z')) {
+                tem_letra = 1; // encontrou letra na entrada do usuario
+            } else if (c == ' ') {
+                tem_espaco = 1; // encontrou espaco na entrada do usuario
+            } else if (c == '-' || c == '\'') { 
+                // hifen e apostrofo nao altera a validacao pq sao aceitos
+            } else {
+                valido = 0; // qlqr outro caracter reprova
+            }
+        }
         }
 
     } while( validador == 0);
 }
 
-void menu() {
+// função de ordenação ( bubble sort )
+
+void menu() { // menu principal do programa
     int opcao;
 
     printf("1 - Cadastrar Equipe\n");
