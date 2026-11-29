@@ -18,7 +18,6 @@ struct submissao { // Estrutura para armazenar informações de uma submissão
     char avaliacao[4]; // Avaliação da submissão
 };
 
-
 int main() {
 
 }
