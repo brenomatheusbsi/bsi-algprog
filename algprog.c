@@ -113,53 +113,64 @@ void entradaIntegrante(char entrada[101]){
 int verificarEquipeDuplicada(struct Equipe equipes[], int qtd_equipes, char nome_equipe[51]){
     for (int i = 0; i < qtd_equipes; i++) {
         if (strcmp(equipes[i].nome_equipe, nome_equipe) == 0) {
-            return 1; // se retornar 1 e pq ja existe
+            return i; // retorna i pq precisamos da opcao caso seja duplicada e o avaliador queira sobrescrever sobre a equipe existente
         }
     }
-    return 0; // Nome livre
+    return -1; // retorna -1 pq nao e um valor existente no vetor significando que nao e duplicado
+    // Corrigir a regra de equipe duplicada: Hoje o código dele rejeita nomes repetidos ("Erro: ja existe...").
+    // O item 1 do enunciado pede para perguntar se o usuário quer atualizar os dados daquela equipe existente 
+    //e, se confirmar, sobrescrever instituição, integrantes e zerar o desempenho dela.
 }
 
 void cadastrarEquipe(struct Equipe equipes[], int qtd_equipes) {
     char temporario[51];
-    int duplicada; // vai servir de parametro pro loop continuar se o nome da equipe estiver repetido
-    
+    int indice; // vai servir de parametro pro loop continuar se o nome da equipe estiver repetido
+    int opcao = 0; // 1 atualiza a existente e 0 cadastra uma nova
+    int novo_nome;
+
     do {
         printf("Nome da equipe: \n");
         entradaTexto50(temporario); // passa pela verificacao do tamanho
 
-        duplicada = verificarEquipeDuplicada(equipes, qtd_equipes, temporario); // compara se a entrada ja ta cadastrada
+        indice = verificarEquipeDuplicada(equipes, qtd_equipes, temporario); // compara se a entrada ja ta cadastrada
         
-        if (duplicada == 1) {
-            printf("Erro: ja existe uma equipe com esse nome! Digite outro.\n");
-        }    
-    } while (duplicada == 1); // roda esse loop ate a entrada nao ser igual a uma existente
-    
-    strcpy(equipes[qtd_equipes].nome_equipe, temporario); //copia o texto de temporario para nome_equipe
+        if (indice != -1) {
+            printf("Ja existe uma equipe com esse nome!\n");
+            do {
+                printf("Deseja atualizar os dados da equipe existente? (1 - Sim / 0 - Nao, cadastrar nova): \n");
+                scanf("%d", &opcao);
+                getchar(); // remove o enter no scanf pra n atrapalhar o proximo fgets
+            } while (opcao != 0 && opcao != 1);
 
-    printf("Nome da instituição: \n");
-    entradaTexto50(equipes[qtd_equipes].nome_instituicao); // passa pela verificacao de tamanho
+            if (opcao == 1) {
+                novo_nome = indice; // escolhe reescrever o nome da equipe ja existente guardada nesse indice
+                break;                 // força a saida do loop do do-while
+            }
+            // se a opcao for 0, o novo_nome recebe a posicao seguinte do vetor pra cadastrar uma nova equipe
+        } else {
+            novo_nome = qtd_equipes;
+        }
+
+    } while (indice != -1); // roda esse loop ate a entrada nao ser igual a uma existente
+    
+    strcpy(equipes[novo_nome].nome_equipe, temporario);
+
+    printf("Nome da instituicao: \n");
+    entradaTexto50(equipes[novo_nome].nome_instituicao);
 
     for (int i = 0; i < 3; i++) {
         printf("Nome do integrante %d: \n", i + 1);
-        entradaIntegrante(equipes[qtd_equipes].nome_integrante[i]); //passa pelo vetor cadastrando os integrantes
+        entradaIntegrante(equipes[novo_nome].nome_integrante[i]);
     }
 
-    printf("\nEquipe cadastrada com sucesso!\n"); 
+    if (opcao == 1) {
+        printf("Dados da equipe atualizados com sucesso!\n");
+        return 0; // Retorna 0 para avisar que NAO aumentou a quantidade total de equipes
+    } else {
+        printf("Equipe cadastrada com sucesso!\n");
+        return 1; // Retorna 1 para avisar que uma NOVA equipe foi adicionada
+    } 
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 void buscaInstituição(struct equipe equipes[], quantidade_equipes){
@@ -177,18 +188,22 @@ void buscaInstituição(struct equipe equipes[], quantidade_equipes){
     // O for vai percorrer a parte de instituições dos structs e armazenar quando o buscador for igual 
     // ao nome da inst, nisso o contador de equipe vai aumentar, caso seja 0 o cod vai entender que não 
     // há instituição cadastrada com aquele nome 
-    for(int cont = 0; cont < 5000; cont++ ){
+    for(int cont = 0; cont < quantidade_equipes; cont++ ){
         if(strcmp(buscador,equipes[cont].nome_instituição) == 0){
             indices[equipesEncontradas] = cont;
             equipesEncontradas ++;
         }
     }
+
+    // Se não achou nenhuma avisa e chama a função de novo, caso ache, mostra as equipes e os integrantes da mesma.
     if(equipesEncontradas == 0){
-        printf("Sem resultados para '%s'/n " ,buscador);
-        buscaInstituição();
+        printf("Sem resultados para '%s' \n Tente novamente \n" ,buscador);
     }
-    else{
-        
+    else{     
+        for(int cont = 0;cont < equipesEncontradas; cont++ ){
+            printf("%s \n \n %s \n", equipes[indices[cont]].nome_equipe , equipes[indices[cont]].nome_integrante[0]);
+            printf("%s \n %s \n", equipes[indices[cont]].nome_integrante[1] , equipes[indices[cont]].nome_integrante[2]);
+        }
     }
 
 
@@ -228,8 +243,26 @@ void bubble_sort( int arr [], int tam ) {
 void bubble_sort(equipes[], )
 
 
-void submeter( struct Competicao comp ) {
-
+struct Competicao submeter( struct Competicao comp ) {
+    if (comp.qtd_equipes == 0) {
+        printf("não há equipes cadastradas ainda!");
+        return comp;
+    }
+    printf("Digite o nome da equipe: ");
+    char nome_busca[51];
+    int pos_equipe_vetor = -1;
+    do {
+        entradaTexto50(nome_busca);
+        for ( int i = 0; i < (comp.qtd_equipes); i++ ) {
+            if ( strcmp(comp.equipes[i].nome_equipe, nome_busca) == 0 ) {
+            pos_equipe_vetor = i;
+            break;
+            }
+        }
+        if (pos_equipe_vetor == -1) {
+        printf("Equipe não encontrada, digite novamente! ");
+        }
+    } while (pos_equipe_vetor == -1);
     return comp;
 }
 
@@ -245,6 +278,12 @@ void menu() { // menu principal do programa
 
     switch(opcao) {
         case 1:
+            if (qtd_equipes >= 5000){
+                printf("Limite de equipes cadastradas atingido.\n")
+            } else {
+                cadastrarEquipe(comp->equipes, comp->qtd_equipes);
+                comp->qtd_equipes++;
+            }
         case 2:
         case 3:
     }
