@@ -49,7 +49,7 @@ void entradaTexto50(char entrada[51]) { // valida a entrada de texto com no maxi
         
         // verifica se o tamanho esta nos parametros corretos
         if (tam == 0 || tam > 50) {
-            printf("Invalido! Preencha entra 1 em 50: \n");
+            printf("Invalido! Preencha entre 1 em 50: \n");
         } else {
             printf("Sucesso! \n");
         }
@@ -74,7 +74,7 @@ void entradaIntegrante(char entrada[101]){
 
         // remove o enter do fim da linha e troca por \0
         if (tam > 0 && temporario[tam - 1] == '\n') {
-            temporario[tam - 1] == '\0';
+            temporario[tam - 1] = '\0';
             tam = tam - 1;
         }
 
@@ -84,25 +84,71 @@ void entradaIntegrante(char entrada[101]){
         }
 
         for (int i = 0; i < tam; i++){
-            caracter = temporario[i];
+            char caracter = temporario[i];
 
             //seguindo a ordem alfabetica da tabela ASCII
             if ((caracter >= 'A' && caracter <= 'Z') || (caracter >= 'a' && caracter <= 'z')) {
                 tem_letra = 1; // encontrou letra na entrada do usuario
-            } else if (c == ' ') {
+            } else if (caracter == ' ') {
                 tem_espaco = 1; // encontrou espaco na entrada do usuario
-            } else if (c == '-' || c == '\'') { 
+            } else if (caracter == '-' || caracter == '\'') { 
                 // hifen e apostrofo nao altera a validacao pq sao aceitos
             } else {
-                valido = 0; // qlqr outro caracter reprova
+                validador = 0; // qlqr outro caracter reprova
             }
         }
+
+        if (validador == 0) {
+            printf("Nome invalido! Preencha nome e sobrenome (5 a 100 letras, sem acentos ou numeros): \n");
+        }
+
+        if (tem_letra == 0 || tem_espaco == 0) { // verifica se tem nome(letra) e sobrenome(se houver espaco)
+            validador = 0; // se nao tiver, reprova
         }
 
     } while( validador == 0);
+
+    strcpy(entrada, temporario);
 }
 
 // função de ordenação ( bubble sort )
+// O BOBBLE SORT SEGUINTE È UM MODELO DO SLIDE DO PROF PRA VC SE BASEAR!!!!
+
+void bubble_sort( int arr [], int tam ) {
+    for( int topo = tam-1; topo > 0; topo-- )
+        // varremos o array "simulando" a subida das bolhas
+        for( int p_bolha = 0; p_bolha < topo; p_bolha++ )
+        // cada bolha sobe se é maior do que a seguinte
+            if( arr[p_bolha] > arr[p_bolha+1] )
+                troca( arr, p_bolha, p_bolha+1 );
+
+}
+
+//SEU BUBBLE SORT 
+
+void bubble_sort(equipes[], )
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 void menu() { // menu principal do programa
     int opcao;
@@ -122,7 +168,6 @@ void menu() { // menu principal do programa
 }
 
 int main() {
-
     Equipe equipes[5000];
     int qtd_equipes = 0;
 
