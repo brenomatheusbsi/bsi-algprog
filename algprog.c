@@ -16,13 +16,12 @@ struct Equipe { // estrutura informações de uma equipe
 
     struct Questao questoes[14]; //vetor das 14 questoes
     int resolvidas_total;
-    int tempo_total;
-    
+    int tempo_total;   
 };
 
-struct Competicao { // estrutura p armazenar info de uma competição
+struct Competicao { // estrutura p armazenar info da competição
     struct Equipe equipes[5000]; // vetor de equipes participantes buscando dentro da struct Equipe********
-    int quantidade_equipes; // qtd de equipes participantes
+    int qtd_equipes; // qtd de equipes participantes
 };
 
 struct Submissao { // estrutura para armazenar informações de uma submissão
@@ -98,18 +97,116 @@ void entradaIntegrante(char entrada[101]){
             }
         }
 
-        if (validador == 0) {
-            printf("Nome invalido! Preencha nome e sobrenome (5 a 100 letras, sem acentos ou numeros): \n");
-        }
-
         if (tem_letra == 0 || tem_espaco == 0) { // verifica se tem nome(letra) e sobrenome(se houver espaco)
             validador = 0; // se nao tiver, reprova
         }
 
+        if (validador == 0) {
+            printf("Nome invalido! Preencha nome e sobrenome (5 a 100 letras, sem acentos ou numeros): \n");
+        }
+
     } while( validador == 0);
 
-    strcpy(entrada, temporario);
+    strcpy(entrada, temporario); // copia a entrada correta no final para a variavel da struct
 }
+
+int verificarEquipeDuplicada(struct Equipe equipes[], int qtd_equipes, char nome_equipe[51]){
+    for (int i = 0; i < qtd_equipes; i++) {
+        if (strcmp(equipes[i].nome_equipe, nome_equipe) == 0) {
+            return 1; // se retornar 1 e pq ja existe
+        }
+    }
+    return 0; // Nome livre
+}
+
+void cadastrarEquipe(struct Equipe equipes[], int qtd_equipes) {
+    char temporario[51];
+    int duplicada; // vai servir de parametro pro loop continuar se o nome da equipe estiver repetido
+    
+    do {
+        printf("Nome da equipe: \n");
+        entradaTexto50(temporario); // passa pela verificacao do tamanho
+
+        duplicada = verificarEquipeDuplicada(equipes, qtd_equipes, temporario); // compara se a entrada ja ta cadastrada
+        
+        if (duplicada == 1) {
+            printf("Erro: ja existe uma equipe com esse nome! Digite outro.\n");
+        }    
+    } while (duplicada == 1); // roda esse loop ate a entrada nao ser igual a uma existente
+    
+    strcpy(equipes[qtd_equipes].nome_equipe, temporario); //copia o texto de temporario para nome_equipe
+
+    printf("Nome da instituição: \n");
+    entradaTexto50(equipes[qtd_equipes].nome_instituicao); // passa pela verificacao de tamanho
+
+    for (int i = 0; i < 3; i++) {
+        printf("Nome do integrante %d: \n", i + 1);
+        entradaIntegrante(equipes[qtd_equipes].nome_integrante[i]); //passa pelo vetor cadastrando os integrantes
+    }
+
+    printf("\nEquipe cadastrada com sucesso!\n"); 
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+void buscaInstituição(struct equipe equipes[], quantidade_equipes){
+    char buscador[51];
+    int equipesEncontradas = 0;
+    int indices[5000];
+    // pede e armazena o nome da instituição ao usuario
+    printf("Digite o nome da instituição a ser buscada: ");
+    fgets(buscador,51,stdin);
+
+    // Aqui vai estar o sistema de indices que vai ser usado no booble sort 
+    //e coloca o validador aqui dentro que fica mais facil bb, ent capricha no codiguin do free fire
+
+    //Lógica dessa parte:
+    // O for vai percorrer a parte de instituições dos structs e armazenar quando o buscador for igual 
+    // ao nome da inst, nisso o contador de equipe vai aumentar, caso seja 0 o cod vai entender que não 
+    // há instituição cadastrada com aquele nome 
+    for(int cont = 0; cont < 5000; cont++ ){
+        if(strcmp(buscador,equipes[cont].nome_instituição) == 0){
+            indices[equipesEncontradas] = cont;
+            equipesEncontradas ++;
+        }
+    }
+    if(equipesEncontradas == 0){
+        printf("Sem resultados para '%s'/n " ,buscador);
+        buscaInstituição();
+    }
+    else{
+        
+    }
+
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
 
 // função de ordenação ( bubble sort )
 // O BOBBLE SORT SEGUINTE È UM MODELO DO SLIDE DO PROF PRA VC SE BASEAR!!!!
@@ -125,30 +222,16 @@ void bubble_sort( int arr [], int tam ) {
 }
 
 //SEU BUBBLE SORT 
+// Aqui vc vai mexer com um vetor de indice que vc ainda n criou bb, vai criar na parte de instituição
+// ESQUECE N HEIN 
 
 void bubble_sort(equipes[], )
 
 
+void submeter( struct Competicao comp ) {
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    return comp;
+}
 
 void menu() { // menu principal do programa
     int opcao;
@@ -168,9 +251,11 @@ void menu() { // menu principal do programa
 }
 
 int main() {
-    Equipe equipes[5000];
-    int qtd_equipes = 0;
-
+    // resolvidas_total, tempo_total, struct questao submissoes e tempo = 0 -> analisar se vai receber
+    // valores antes de serem usadas, para não receber lixo de memória e quebrar o código
+    struct Competicao maratonaprog;
+    maratonaprog.qtd_equipes = 0;
+    submeter( maratonaprog );
 }
 
 
