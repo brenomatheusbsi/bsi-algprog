@@ -160,7 +160,7 @@ int verificarEquipeDuplicada(struct Equipe equipes[], int qtd_equipes, char nome
     //e, se confirmar, sobrescrever instituição, integrantes e zerar o desempenho dela.
 }
 
-void cadastrarEquipe(struct Equipe equipes[], int qtd_equipes) {
+int cadastrarEquipe(struct Equipe equipes[], int qtd_equipes) {
     char temporario[51];
     int indice; // vai servir de parametro pro loop continuar se o nome da equipe estiver repetido
     int opcao = 0; // 1 atualiza a existente e 0 cadastra uma nova
