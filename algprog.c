@@ -157,7 +157,7 @@ int verificarEquipeDuplicada(struct Equipe equipes[], int qtd_equipes, char nome
     return -1; // retorna -1 pq nao e um valor existente no vetor significando que nao e duplicado
     // Corrigir a regra de equipe duplicada: Hoje o código dele rejeita nomes repetidos ("Erro: ja existe...").
     // O item 1 do enunciado pede para perguntar se o usuário quer atualizar os dados daquela equipe existente 
-    //e, se confirmar, sobrescrever instituição, integrantes e zerar o desempenho dela.
+    // e, se confirmar, sobrescrever instituição, integrantes e zerar o desempenho dela.
 }
 
 int cadastrarEquipe(struct Equipe equipes[], int qtd_equipes) {
